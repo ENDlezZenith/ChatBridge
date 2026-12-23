@@ -1,4 +1,5 @@
 import asyncio
+import os
 from enum import auto, Enum
 from queue import Queue, Empty
 from typing import NamedTuple, Any, List
@@ -31,6 +32,9 @@ class MessageData(NamedTuple):
 class DiscordBot(commands.Bot):
 	def __init__(self, command_prefix, **options):
 		options['help_command'] = None
+		proxy = os.getenv('DISCORD_PROXY')
+		if proxy:
+			options['proxy'] = proxy
 		super().__init__(command_prefix, **options)
 		self.messages = Queue()
 		self.logger = logger.ChatBridgeLogger('Bot', file_handler=stored.client.logger.file_handler)
